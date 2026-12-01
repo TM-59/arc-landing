@@ -2,7 +2,7 @@
 
 julia_version = "1.13.3"
 manifest_format = "2.1"
-project_hash = "86b25d8c3db190197285201b226023aa3053b343"
+project_hash = "fa3b1bee02505f50cd08191931b5aeb9a2fd58fb"
 
 [[deps.Aqua]]
 deps = ["Compat", "Pkg", "Test"]
@@ -101,10 +101,10 @@ version = "1.11.0"
 
 [[deps.JET]]
 deps = ["CodeTracking", "Compiler", "InteractiveUtils", "JuliaInterpreter", "JuliaSyntax", "Libdl", "LoweredCodeUtils", "MacroTools", "PrecompileTools", "Preferences", "Revise", "Test"]
-git-tree-sha1 = "0f6570c21ec27e3f9c4e6365218253b1358ac752"
+git-tree-sha1 = "c5422b498f68302dd9cb7aa2fe3f8779e43a268c"
 registries = "General"
 uuid = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
-version = "0.13.3"
+version = "0.13.5"
 
 [[deps.JuliaFormatter]]
 deps = ["CommonMark", "Glob", "JuliaSyntax", "PrecompileTools", "TOML", "Test"]
