@@ -18,7 +18,8 @@ jobs:
           python-version: '3.14'
       - uses: julia-actions/setup-julia@v3
         with:
-          version: '1.13.3'
+          version: '1.13.4'
+      - run: julia --version
       - run: julia --project=. --startup-file=no -e 'using Pkg; Pkg.instantiate()'
       - run: julia --project=scripts/report --startup-file=no -e 'using Pkg; Pkg.instantiate()'
       - run: julia --project=style --startup-file=no -e 'using Pkg; Pkg.instantiate()'
