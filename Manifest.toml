@@ -1,6 +1,6 @@
 # This file is machine-generated - editing it directly is not advised
 
-julia_version = "1.13.3"
+julia_version = "1.13.4"
 manifest_format = "2.1"
 project_hash = "c8586db8120205dcc66bbeaf1a1074b7cfc97f28"
 
@@ -8,7 +8,3 @@ project_hash = "c8586db8120205dcc66bbeaf1a1074b7cfc97f28"
 path = "."
 uuid = "e732a8ab-e263-47b7-b7f1-24c7b9fb3904"
 version = "0.1.0"
-
-[registries.General]
-url = "https://github.com/JuliaRegistries/General.git"
-uuid = "23338594-aafe-5451-b93e-139f81909106"
