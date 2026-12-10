@@ -1,6 +1,7 @@
 # Development rules
 
 Use the native package manager and test framework.
+Runtime: track the current supported stable Julia release (1.13.4) without an upper version cap; keep Project.toml, the Manifest.toml files, .github/workflows/unit.yml and README.md aligned.
 Keep each milestone small and covered by meaningful tests.
 Run make test and make check locally; never use containers.
 Keep generated test reports, dependencies and secrets out of Git.
