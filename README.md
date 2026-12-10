@@ -12,15 +12,15 @@ The last two screens of the real CLI demo (`make demo`) on 2026-11-11: level 1 w
 
 ## Install and play
 
-Linux x86-64, no sudo or containers. Install the current stable runtime as checked on 2026-11-06 ([Julia manual downloads](https://julialang.org/downloads/manual-downloads/)).
+Linux x86-64, no sudo or containers. Install the current stable runtime as checked on 2026-12-11 ([Julia manual downloads](https://julialang.org/downloads/manual-downloads/)).
 
 ```sh
-curl -fLO https://julialang-s3.julialang.org/bin/linux/x64/1.13/julia-1.13.3-linux-x86_64.tar.gz
-curl -fLO https://julialang-s3.julialang.org/bin/checksums/julia-1.13.3.sha256
-awk '$2 == "julia-1.13.3-linux-x86_64.tar.gz"' julia-1.13.3.sha256 | sha256sum -c -
+curl -fLO https://julialang-s3.julialang.org/bin/linux/x64/1.13/julia-1.13.4-linux-x86_64.tar.gz
+curl -fLO https://julialang-s3.julialang.org/bin/checksums/julia-1.13.4.sha256
+awk '$2 == "julia-1.13.4-linux-x86_64.tar.gz"' julia-1.13.4.sha256 | sha256sum -c -
 mkdir -p "$HOME/.local"
-tar xzf julia-1.13.3-linux-x86_64.tar.gz -C "$HOME/.local"
-export PATH="$HOME/.local/julia-1.13.3/bin:$PATH"
+tar xzf julia-1.13.4-linux-x86_64.tar.gz -C "$HOME/.local"
+export PATH="$HOME/.local/julia-1.13.4/bin:$PATH"
 julia --project=. --startup-file=no -e 'using Pkg; Pkg.instantiate()'
 julia --project=scripts/report --startup-file=no -e 'using Pkg; Pkg.instantiate()'
 ```
@@ -39,4 +39,4 @@ make check-style   # JuliaFormatter, Aqua, JET; Ruff and mypy for scripts/
 
 M3 is implemented: five fixed-seed levels, the reason for a miss, retry and next. Terminal accessibility, Windows and macOS execution, long sessions and player enjoyment are unverified.
 
-Verified on Linux: 381 native Test results + 1 CLI smoke, all passing. See [requirements](docs/requirements.md).
+Verified on Linux (Julia 1.13.4): 381 native Test results + 1 CLI smoke, all passing. See [requirements](docs/requirements.md).
