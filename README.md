@@ -10,6 +10,17 @@ The last two screens of the real CLI demo (`make demo`) on 2026-11-11: level 1 w
 
 **Theory handbook**: [docs/theory/](docs/theory/README.md) — 9 statements (projectile motion, the wind as a constant acceleration, why the step is exact, the interpolated landing and its error, the shortened step, the target and turns, input validation, the character plot, the five seeded levels with retry and next), each with its equation, assumptions, derivation, code, tests and a figure. `make theory-figs` regenerates the figures and the measured values; `make theory-check` checks the coverage table.
 
+## Play in the browser (no server)
+
+`make web` checks the JavaScript physics (`web/rules.mjs`) against Julia (`web/vectors.json`, written by
+`julia --project=. scripts/web_vectors.jl`: the five seeded levels and range, time, peak and sample count for
+1275 throws; `test/runtests.jl` keeps the file equal to the module) with `node --test`, then copies the page to
+`dist/`. Open `dist/index.html` through any static file server. Set speed and angle with the buttons (or the
+arrow keys), throw, and read how far short or long you landed and how much the wind moved it. The owner plays it
+on a private site behind an owner-only gate, which runs `make web` to build it. The terminal game stays as it is.
+
+![The browser version on an iPhone-sized screen](docs/images/web-portrait.png)
+
 ## Install and play
 
 Linux x86-64, no sudo or containers. Install the current stable runtime as checked on 2026-12-11 ([Julia manual downloads](https://julialang.org/downloads/manual-downloads/)).
