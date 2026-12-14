@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Arc Landing</title>
+<style>
+:root{--bg:#0e1320;--card:#182033;--ink:#eef2fa;--sub:#a8b3c9;--line:#2e3a55;--arc:#6fc3ff;--target:#5cc98a;--warn:#ffb36b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;
+padding:12px 16px calc(20px + env(safe-area-inset-bottom));touch-action:manipulation}
+main{max-width:720px;margin:0 auto;display:grid;gap:10px}
+h1{font-size:22px;margin:4px 0 0}
+p{margin:0}
+.sub{color:var(--sub);font-size:14px}
+#status{font-size:18px;font-weight:700}
+#plot{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ctl{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center;text-align:center}
+.ctl output{font-size:20px;font-weight:700}
+.ctl label{display:block;font-size:14px;color:var(--sub)}
+button{min-height:56px;font-size:18px;font-weight:700;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#throw{background:#2f6fb2;border-color:#2f6fb2}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#result{font-size:15px;white-space:pre-line}
+</style>
+</head>
+<body>
+<main>
+<h1>Arc Landing</h1>
+<p class="sub">Choose a speed and an angle, then throw. Land inside the green target within three throws. The wind pushes the flight sideways; gravity is 9.81 m/s².</p>
+<p id="status" aria-live="polite"></p>
+<svg id="plot" viewBox="0 0 720 320" role="img" aria-label="Flight and target"></svg>
+<div class="ctl"><button id="slower" type="button" aria-label="Slower">−</button><div><output id="speed"></output><label>speed (m/s)</label></div><button id="faster" type="button" aria-label="Faster">+</button></div>
+<div class="ctl"><button id="lower" type="button" aria-label="Lower angle">−</button><div><output id="angle"></output><label>angle (degrees)</label></div><button id="higher" type="button" aria-label="Higher angle">+</button></div>
+<button id="throw" type="button">Throw</button>
+<p id="result" aria-live="polite"></p>
+<div class="row"><button id="retry" type="button">Retry level</button><button id="next" type="button">Next level</button></div>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
