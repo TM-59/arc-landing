@@ -29,3 +29,12 @@ typecheck:
 	$(STYLE) typecheck
 	uv run --locked mypy
 check-style: lint typecheck
+
+# The static browser version (no server; #19): check the JavaScript physics against Julia's
+# vectors, then copy the page into dist/ (the site that serves the game runs `make web`).
+.PHONY: web
+web:
+	node --test web/rules.test.mjs
+	rm -rf dist
+	mkdir -p dist
+	cp web/index.html web/app.mjs web/rules.mjs dist/
