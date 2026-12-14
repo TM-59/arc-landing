@@ -163,3 +163,8 @@ end
     @test count("throws 2/3", text) == 0  # the throw after the win was not counted on level 1
     @test play(IOBuffer("r\nn\nq\n16.5 45\n"), IOBuffer()).attempts == 0
 end
+
+@testset "REQ-web the browser version's vectors match the Julia physics" begin
+    include(joinpath(@__DIR__, "..", "scripts", "web_vectors.jl"))
+    @test read(joinpath(@__DIR__, "..", "web", "vectors.json"), String) == render()
+end
