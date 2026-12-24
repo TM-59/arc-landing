@@ -46,7 +46,7 @@ make check
 make check-style   # JuliaFormatter, Aqua, JET; Ruff and mypy for scripts/
 ```
 
-`test` runs native unit tests; `check` also drives a real CLI victory. JUnit XML and schema-versioned summary JSON go to ignored `test-results/`. No test contacts a live service. PR CI runs `make check-style` and the unit tests only.
+`test` runs native unit tests; `check` also drives a real CLI victory. JUnit XML and schema-versioned summary JSON go to ignored `test-results/`. No test contacts a live service. PR CI runs `make check-style`, the unit tests and `node --test web/rules.test.mjs` (the browser physics against `web/vectors.json`) only.
 
 M3 is implemented: five fixed-seed levels, the reason for a miss, retry and next. Terminal accessibility, Windows and macOS execution, long sessions and player enjoyment are unverified.
 
