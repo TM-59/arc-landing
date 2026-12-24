@@ -1,7 +1,7 @@
 name: unit
 on:
   pull_request:
-    paths: ['lib/**', 'src/**', 'test/**', 'config/**', 'mix.*', 'Project.toml', 'Manifest.toml', 'scripts/**', 'Makefile', '.formatter.exs', '.JuliaFormatter.toml', 'style/**', 'pyproject.toml', 'uv.lock', '.python-version', '.github/workflows/**']
+    paths: ['src/**', 'test/**', 'web/**', 'Project.toml', 'Manifest.toml', 'scripts/**', 'Makefile', '.JuliaFormatter.toml', 'style/**', 'pyproject.toml', 'uv.lock', '.python-version', '.github/workflows/**']
 concurrency:
   group: unit-${{ github.event.pull_request.number }}
   cancel-in-progress: true
