@@ -7,7 +7,7 @@ const signed = (x) => `${x < 0 ? '-' : '+'}${m(Math.abs(x))}`
 
 export const WORDS = {
   en: {
-    help: 'How to play',
+    help: 'Help',
     other: '日本語',
     lead: 'Choose a speed and an angle, then throw. Land inside the green target within three throws. The wind pushes the flight sideways; gravity is 9.81 m/s².',
     plot: 'Flight and target',
@@ -79,7 +79,7 @@ export const HELP = {
       ['Throw', 'Enter', '"Throw"'],
       ['Retry the level', 'R', '"Retry level"'],
       ['Go to the next level', 'N', '"Next level"'],
-      ['Change the language', '"日本語" at the top', '"日本語" at the top'],
+      ['Change the language', 'Button to the right of "Help"', 'Button to the right of "Help"'],
     ],
     lose: [
       'After 3 misses the level is over. Press "Retry level" for the same target and wind with 3 new throws.',

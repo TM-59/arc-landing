@@ -17,7 +17,7 @@ test('both languages have the same words and the same rows', () => {
   assert.deepEqual(Object.keys(WORDS.ja), Object.keys(WORDS.en))
   for (const id of Object.keys(HELP.en)) assert.equal(HELP.ja[id].length, HELP.en[id].length, id)
   assert.equal(ICONS.length, HELP.en.loop.length)
-  assert.doesNotMatch(all('en').replaceAll('"日本語\\"', ''), /[぀-ヿ一-鿿]/)
+  assert.doesNotMatch(all('en'), /[぀-ヿ一-鿿]/)
 })
 
 test('the first throws of the page go as it says: short, then a hit after two presses', () => {
@@ -60,5 +60,5 @@ test('the keys of the page are the keys of the game, and the buttons have the na
     assert.ok(cells('en').includes(`"${WORDS.en[id].replace(/ \(.\)$/, '')}"`), id)
     assert.ok(cells('ja').includes(`「${WORDS.ja[id].replace(/ \(.\)$/, '')}」`), id)
   }
-  assert.ok(cells('en').includes(`"${WORDS.en.other}"`) && cells('ja').includes(`「${WORDS.ja.other}」`))
+  assert.ok(cells('en').includes(`"${WORDS.en.help}"`) && cells('ja').includes(`「${WORDS.ja.other}」`))
 })
