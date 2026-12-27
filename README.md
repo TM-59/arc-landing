@@ -16,7 +16,9 @@ The last two screens of the real CLI demo (`make demo`) on 2026-11-11: level 1 w
 `julia --project=. scripts/web_vectors.jl`: the five seeded levels and range, time, peak and sample count for
 1275 throws; `test/runtests.jl` keeps the file equal to the module) with `node --test`, then copies the page to
 `dist/`. Open `dist/index.html` through any static file server. Set speed and angle with the buttons (or the
-arrow keys), throw, and read how far short or long you landed and how much the wind moved it. The owner plays it
+arrow keys), throw, and read how far short or long you landed and how much the wind moved it. "Help" at the top
+opens a page with the goal, the first throws, every control and the words of the game; the button next to it
+switches between English and Japanese. Keys: arrows (speed, angle), Enter (throw), R (retry), N (next level). The owner plays it
 on a private site behind an owner-only gate, which runs `make web` to build it. The terminal game stays as it is.
 
 ![The browser version on an iPhone-sized screen](docs/images/web-portrait.png)

@@ -1,12 +1,31 @@
 // Copyright 2026 TM-59
 // The screen of the static browser version: set speed and angle with the buttons (or arrow keys), throw.
+import { HELP, ICONS, WORDS } from './i18n.mjs'
 import { finished, hit, LEVELS, newGame, nextLevel, shoot, THROWS, trajectory } from './rules.mjs'
 
 const $ = (id) => document.getElementById(id)
 let game = newGame(1)
 let speed = 15
 let angle = 45
-const m = (x) => x.toFixed(2)
+// The language: the last choice, else the browser's. Storage can be blocked, then the choice lasts for this visit.
+const KEY = 'arc-landing-lang'
+let lang = navigator.language.startsWith('ja') ? 'ja' : 'en'
+try {
+  lang = localStorage.getItem(KEY) ?? lang
+} catch {
+  // Blocked storage: keep the browser's language
+}
+if (!(lang in WORDS)) lang = 'en'
+const setLang = (code) => {
+  lang = code
+  try {
+    localStorage.setItem(KEY, code)
+  } catch {
+    // Blocked storage: the choice still holds until the page closes
+  }
+  render()
+}
+$('lang').addEventListener('click', () => setLang(lang === 'ja' ? 'en' : 'ja'))
 
 const set = (s, a) => {
   speed = Math.min(30, Math.max(1, Math.round(s * 2) / 2))
@@ -30,9 +49,11 @@ $('next').addEventListener('click', () => {
   render()
 })
 document.addEventListener('keydown', (e) => {
-  const keys = { ArrowLeft: 'slower', ArrowRight: 'faster', ArrowDown: 'lower', ArrowUp: 'higher', Enter: 'throw' }
-  if (keys[e.key]) {
-    $(keys[e.key]).click()
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  const keys = { ArrowLeft: 'slower', ArrowRight: 'faster', ArrowDown: 'lower', ArrowUp: 'higher', Enter: 'throw', r: 'retry', n: 'next' }
+  const id = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]
+  if (id) {
+    $(id).click()
     e.preventDefault()
   }
 })
@@ -56,23 +77,47 @@ function draw(level) {
 }
 
 function render() {
+  const w = WORDS[lang]
+  document.documentElement.lang = lang
+  $('help').textContent = w.help
+  $('lang').textContent = w.other
+  $('lead').textContent = w.lead
+  $('plot').setAttribute('aria-label', w.plot)
+  $('speed-name').textContent = w.speed
+  $('angle-name').textContent = w.angle
+  for (const id of ['slower', 'faster', 'lower', 'higher']) $(id).setAttribute('aria-label', w[id])
+  for (const id of ['throw', 'retry', 'next']) $(id).textContent = w[id]
   const level = LEVELS[game.level - 1]
   const done = finished(game)
-  const wind = level.wind === 0 ? 'no wind' : `wind ${Math.abs(level.wind)} m/s² to the ${level.wind < 0 ? 'left' : 'right'}`
+  const wind = level.wind === 0 ? w.calm : w.wind(level.wind)
+  const name = w.level(game.level, LEVELS.length)
   $('status').textContent = game.won
-    ? `Level ${game.level} of ${LEVELS.length}: on target!`
+    ? `${name}: ${w.hit}`
     : done
-      ? `Level ${game.level} of ${LEVELS.length}: out of throws`
-      : `Level ${game.level} of ${LEVELS.length} · ${wind} · throw ${game.attempts + 1} of ${THROWS}`
+      ? `${name}: ${w.out}`
+      : `${name} · ${wind} · ${w.turn(game.attempts + 1, THROWS)}`
   $('speed').textContent = speed.toFixed(1)
   $('angle').textContent = String(angle)
   for (const id of ['slower', 'faster', 'lower', 'higher', 'throw']) $(id).disabled = done
   const r = game.last
-  $('result').textContent = r
-    ? `Landed ${m(r.range)} m — ${r.short ? `short by ${m(r.short)} m, add speed` : r.long ? `long by ${m(r.long)} m, reduce speed` : `on target, ${m(Math.abs(r.range - level.centre))} m from the centre`}.\nThe wind moved the landing ${r.range - r.calm < 0 ? '-' : '+'}${m(Math.abs(r.range - r.calm))} m (without wind: ${m(r.calm)} m).`
-    : 'Set a speed and an angle, then throw.'
+  $('result').textContent = r ? `${w.landed(r, level.centre)}\n${w.drift(r.range - r.calm, r.calm)}` : w.start
   draw(level)
 }
+
+// The how-to-play page (help.js, a shared file copied unchanged). Nothing moves by itself in this game, so
+// there is no clock to stop: help.js keeps the keys away from the page while it is open.
+const help = window.TmHelp.mount({
+  text: HELP,
+  icons: ICONS,
+  lang: () => lang,
+  setLang,
+  button: () => $('help'),
+  pause: () => {},
+  place: () => [game.level, game.attempts, speed, angle],
+  clock: () => game.attempts,
+  play: () => {},
+})
+$('help').addEventListener('click', help.open)
 
 // Hook for the automated touch check (a headless browser taps the screen): the goal is a hit on the
 // first level; hint() is the centre of the next button: step the speed towards a hitting throw, then throw.

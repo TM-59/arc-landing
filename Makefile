@@ -31,10 +31,10 @@ typecheck:
 check-style: lint typecheck
 
 # The static browser version (no server; #19): check the JavaScript physics against Julia's
-# vectors, then copy the page into dist/ (the site that serves the game runs `make web`).
+# vectors and the words against the rules, then copy the page into dist/ (the site that serves the game runs `make web`).
 .PHONY: web
 web:
-	node --test web/rules.test.mjs
+	node --test web/rules.test.mjs web/i18n.test.mjs
 	rm -rf dist
 	mkdir -p dist
-	cp web/index.html web/app.mjs web/rules.mjs dist/
+	cp web/index.html web/app.mjs web/rules.mjs web/i18n.mjs web/help.js dist/
