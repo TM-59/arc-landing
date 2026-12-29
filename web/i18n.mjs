@@ -8,6 +8,7 @@ const signed = (x) => `${x < 0 ? '-' : '+'}${m(Math.abs(x))}`
 export const WORDS = {
   en: {
     help: 'Help',
+    records: 'Records',
     other: '日本語',
     lead: 'Choose a speed and an angle, then throw. Land inside the green target within three throws. The wind pushes the flight sideways; gravity is 9.81 m/s².',
     plot: 'Flight and target',
@@ -33,6 +34,7 @@ export const WORDS = {
   },
   ja: {
     help: '遊び方',
+    records: '記録',
     other: 'English',
     lead: '速さと角度を選んで投げる。3 投以内に緑の的へ落とす。風が横から球を押す。重力は 9.81 m/s²。',
     plot: '球の道すじと的',
@@ -141,3 +143,57 @@ export const ICONS = [
   `${ground}${target}${flight('M6 34Q28-12 51 31')}${ball(51, 30)}`,
   `${ground}${target}${flight('M6 34Q20 0 34 32')}${ball(34, 31)}${flight('M36 24h12m-4-4 4 4-4 4', WARN)}`,
 ]
+
+/** Text for the Records page (web/records.mjs). Locked hints never contain item titles or descriptions. */
+export const RECORDS_TEXT = {
+  en: {
+    title: 'Records',
+    close: 'Close',
+    newLabel: 'NEW',
+    lockedAria: (hint) => `Locked: ${hint}`,
+    shelves: {
+      levels: 'Levels',
+      shots: 'Notable Shots',
+      mastery: 'Wind and Course',
+    },
+    items: {
+      'level.1': { name: 'Level 1', desc: 'Landed inside target 1.', hint: 'Hit the green zone in stage #1' },
+      'level.2': { name: 'Level 2', desc: 'Landed inside target 2.', hint: 'Hit the green zone in stage #2' },
+      'level.3': { name: 'Level 3', desc: 'Landed inside target 3.', hint: 'Hit the green zone in stage #3' },
+      'level.4': { name: 'Level 4', desc: 'Landed inside target 4.', hint: 'Hit the green zone in stage #4' },
+      'level.5': { name: 'Level 5', desc: 'Landed inside target 5.', hint: 'Hit the green zone in stage #5' },
+      'shot.first_try': { name: 'First-Try Hit', desc: 'Cleared a stage on the opening throw.', hint: 'Score a hit on throw #1' },
+      'shot.bullseye': { name: 'Bullseye', desc: 'Landed within 0.35 m of the target centre.', hint: 'Strike within 0.35 m of centre' },
+      'shot.high_arc': { name: 'High Arc', desc: 'Scored a hit at 65 degrees or steeper.', hint: 'Hit the target at 65 deg or higher' },
+      'shot.low_arc': { name: 'Low Arc', desc: 'Scored a hit at 30 degrees or flatter.', hint: 'Hit the target at 30 deg or lower' },
+      'feat.headwind': { name: 'Against the Wind', desc: 'Scored a hit against a leftward wind.', hint: 'Hit a target while wind blows left' },
+      'feat.tailwind': { name: 'Riding the Wind', desc: 'Scored a hit carried by a rightward wind.', hint: 'Hit a target while wind blows right' },
+      'feat.all_levels': { name: 'Full Course', desc: 'Cleared all five stages of the course.', hint: 'Clear every stage in the set' },
+    },
+  },
+  ja: {
+    title: '記録',
+    close: '閉じる',
+    newLabel: '新',
+    lockedAria: (hint) => `まだ: ${hint}`,
+    shelves: {
+      levels: '面の攻略',
+      shots: '技のある一投',
+      mastery: '風と全制覇',
+    },
+    items: {
+      'level.1': { name: '面 1', desc: '1 番目の的を攻略した。', hint: '1 つ目の緑の的へ球を落とす' },
+      'level.2': { name: '面 2', desc: '2 番目の的を攻略した。', hint: '2 つ目の緑の的へ球を落とす' },
+      'level.3': { name: '面 3', desc: '3 番目の的を攻略した。', hint: '3 つ目の緑の的へ球を落とす' },
+      'level.4': { name: '面 4', desc: '4 番目の的を攻略した。', hint: '4 つ目の緑の的へ球を落とす' },
+      'level.5': { name: '面 5', desc: '5 番目の的を攻略した。', hint: '5 つ目の緑の的へ球を落とす' },
+      'shot.first_try': { name: '一投必中', desc: '最初の 1 投だけで的に入れた。', hint: '1 投目で的の中へ落とす' },
+      'shot.bullseye': { name: 'ど真ん中', desc: '的の中心から 0.35 m 以内に落とした。', hint: '中心との差 0.35 m 以内で当てる' },
+      'shot.high_arc': { name: '高い放物線', desc: '65 度以上の高い角度で的に入れた。', hint: '角度 65 以上で的へ落とす' },
+      'shot.low_arc': { name: '低い弾道', desc: '30 度以下の低い角度で的に入れた。', hint: '角度 30 以下で的へ落とす' },
+      'feat.headwind': { name: '向かい風の攻略', desc: '左向きの風に逆らって的に入れた。', hint: '左へ押す風の面を当てる' },
+      'feat.tailwind': { name: '追い風の攻略', desc: '右向きの風を読んで的に入れた。', hint: '右へ押す風の面を当てる' },
+      'feat.all_levels': { name: '全面制覇', desc: '全 5 つの的をすべて攻略した。', hint: '用意された的をすべて当てる' },
+    },
+  },
+}

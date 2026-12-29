@@ -1,12 +1,22 @@
 // Copyright 2026 TM-59
 // The screen of the static browser version: set speed and angle with the buttons (or arrow keys), throw.
 import { HELP, ICONS, WORDS } from './i18n.mjs'
+import {
+  buttonLabel,
+  hasNew,
+  loadStoredRecords,
+  mountRecords,
+  observeThrow,
+  percentOf,
+  saveStoredRecords,
+} from './records.mjs'
 import { finished, hit, LEVELS, newGame, nextLevel, shoot, THROWS, trajectory } from './rules.mjs'
 
 const $ = (id) => document.getElementById(id)
 let game = newGame(1)
 let speed = 15
 let angle = 45
+const records = loadStoredRecords()
 // The language: the last choice, else the browser's. Storage can be blocked, then the choice lasts for this visit.
 const KEY = 'arc-landing-lang'
 let lang = navigator.language.startsWith('ja') ? 'ja' : 'en'
@@ -38,6 +48,7 @@ $('lower').addEventListener('click', () => set(speed, angle - 1))
 $('higher').addEventListener('click', () => set(speed, angle + 1))
 $('throw').addEventListener('click', () => {
   game = shoot(game, speed, angle)
+  if (observeThrow(records, game, angle)) saveStoredRecords(records)
   render()
 })
 $('retry').addEventListener('click', () => {
@@ -49,6 +60,7 @@ $('next').addEventListener('click', () => {
   render()
 })
 document.addEventListener('keydown', (e) => {
+  if (recordsModal.isOpen()) return
   if (e.ctrlKey || e.metaKey || e.altKey) return
   const keys = { ArrowLeft: 'slower', ArrowRight: 'faster', ArrowDown: 'lower', ArrowUp: 'higher', Enter: 'throw', r: 'retry', n: 'next' }
   const id = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]
@@ -79,6 +91,9 @@ function draw(level) {
 function render() {
   const w = WORDS[lang]
   document.documentElement.lang = lang
+  document.documentElement.dataset.recordsPct = String(percentOf(records))
+  $('records').textContent = buttonLabel(records, lang)
+  $('records').classList.toggle('has-new', hasNew(records))
   $('help').textContent = w.help
   $('lang').textContent = w.other
   $('lead').textContent = w.lead
@@ -103,6 +118,16 @@ function render() {
   $('result').textContent = r ? `${w.landed(r, level.centre)}\n${w.drift(r.range - r.calm, r.calm)}` : w.start
   draw(level)
 }
+
+const recordsModal = mountRecords({
+  getRecords: () => records,
+  getLang: () => lang,
+  onViewed: () => {
+    saveStoredRecords(records)
+    render()
+  },
+})
+$('records').addEventListener('click', () => recordsModal.open())
 
 // The how-to-play page (help.js, a shared file copied unchanged). Nothing moves by itself in this game, so
 // there is no clock to stop: help.js keeps the keys away from the page while it is open.
